@@ -1,18 +1,12 @@
 package com.example.entites;
 
-import java.time.LocalDateTime;
+import com.example.entites.enums.Role;
 
-import org.hibernate.annotations.CreationTimestamp;
-
-import com.example.enums.Role;
-
+import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
@@ -27,10 +21,8 @@ import lombok.Setter;
 @AllArgsConstructor
 @Getter
 @Setter
-public class User {
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+@AttributeOverride(name = "id", column = @Column(name = "userId"))
+public class User extends BaseEntity {
 	private String fullName;
 	@Column(unique = true)
 	private String email;
@@ -40,8 +32,6 @@ public class User {
 	@Enumerated(EnumType.STRING)
 	private Role role;
 	private boolean isActive;
-	@CreationTimestamp
-	private LocalDateTime createdAt;
 	@ManyToOne
 	@JoinColumn(name = "pump_id", nullable = true)
 	private PetrolPump pump;
