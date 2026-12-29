@@ -1,9 +1,9 @@
-package com.example.entites;
+package com.example.entities;
 
 import java.time.LocalDateTime;
 
-import com.example.entites.enums.FuelType;
-import com.example.entites.enums.Status;
+import com.example.entities.enums.FuelType;
+import com.example.entities.enums.Status;
 
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.Column;

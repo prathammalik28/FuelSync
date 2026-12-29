@@ -1,9 +1,9 @@
-package com.example.entites;
+package com.example.entities;
 
 import java.math.BigDecimal;
 
-import com.example.entites.enums.PaymentMode;
-import com.example.entites.enums.PaymentStatus;
+import com.example.entities.enums.PaymentMode;
+import com.example.entities.enums.PaymentStatus;
 
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.Column;
