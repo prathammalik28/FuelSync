@@ -1,4 +1,4 @@
-package com.example.entites.enums;
+package com.example.entities.enums;
 
 public enum SaleType {
 	ONLINE, WALK_IN

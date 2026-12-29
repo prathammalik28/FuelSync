@@ -1,7 +1,7 @@
-package com.example.entites;
+package com.example.entities;
 
-import com.example.entites.enums.PaymentMode;
-import com.example.entites.enums.SaleType;
+import com.example.entities.enums.PaymentMode;
+import com.example.entities.enums.SaleType;
 
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.Column;

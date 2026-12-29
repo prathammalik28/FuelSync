@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 @SpringBootApplication(scanBasePackages = "com.example")
 @EnableJpaRepositories(basePackages = "com.example.repository")
-@EntityScan(basePackages = "com.example.entites")
+@EntityScan(basePackages = "com.example.entities")
 public class FuelManagementSystemApplication {
 
 	public static void main(String[] args) {

@@ -1,6 +1,6 @@
-package com.example.dto;
+package com.example.dto.user;
 
-import com.example.entites.enums.Role;
+import com.example.entities.enums.Role;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
