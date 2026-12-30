@@ -31,6 +31,7 @@ public class PetrolPump extends BaseEntity {
 	private String contactNumber;
 	private boolean isActive;
 	@ManyToOne
-	@JoinColumn(name = "admin_id" , nullable = false)
+	@JoinColumn(name = "admin_id", nullable = false)
 	private User admin;
+
 }

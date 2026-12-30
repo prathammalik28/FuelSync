@@ -2,8 +2,7 @@ package com.example.service;
 
 import java.util.List;
 
-import org.jspecify.annotations.Nullable;
-
+import com.example.dto.petrolPump.NewPetrolPump;
 import com.example.dto.petrolPump.PetrolPumpResponse;
 
 public interface PetrolPumpService {
@@ -11,5 +10,9 @@ public interface PetrolPumpService {
 	List<PetrolPumpResponse> getAllPumps();
 
 	String deleteById(Long id);
+
+	PetrolPumpResponse addNewPump(NewPetrolPump newPetrolPump);
+
+	PetrolPumpResponse getPumpBy(Long id);
 
 }

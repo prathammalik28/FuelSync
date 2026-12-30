@@ -20,12 +20,11 @@ public interface PetrolPumpRepo extends JpaRepository<PetrolPump, Long> {
 			""")
 	List<PetrolPumpResponse> findAllPumps();
 
-	@Modifying 
+	@Modifying
 	@Query("""
 			Update PetrolPump p
 			set p.isActive = false
 			where p.id = :id
 			""")
 	int deleteFromId(@Param("id") Long id);
-
 }
