@@ -4,10 +4,13 @@ import java.time.LocalDateTime;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.customException.DeletionException;
 import com.example.dto.common.ErrorResponse;
 import com.example.service.PetrolPumpService;
 
@@ -25,6 +28,16 @@ public class PetrolPumpController {
 			return ResponseEntity.ok(petrolPumpService.getAllPumps());
 		} catch (RuntimeException ex) {
 			return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+					.body(new ErrorResponse(LocalDateTime.now(), ex.getMessage()));
+		}
+	}
+
+	@DeleteMapping("/{id}")
+	ResponseEntity<?> removeById(@PathVariable Long id) {
+		try {
+			return ResponseEntity.ok(petrolPumpService.deleteById(id));
+		} catch (DeletionException ex) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND)
 					.body(new ErrorResponse(LocalDateTime.now(), ex.getMessage()));
 		}
 	}
