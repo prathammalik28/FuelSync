@@ -10,6 +10,7 @@ import com.example.customException.NotRegisteredException;
 import com.example.customException.PetrolPumpExists;
 import com.example.dto.petrolPump.NewPetrolPump;
 import com.example.dto.petrolPump.PetrolPumpResponse;
+import com.example.dto.petrolPump.UpdatePetrolPump;
 import com.example.entities.PetrolPump;
 import com.example.entities.User;
 import com.example.repository.PetrolPumpRepo;
@@ -52,7 +53,7 @@ public class PetrolPumpServiceImpl implements PetrolPumpService {
 				np.getPincode(), np.getLongitude(), np.getLatitude(), np.getLicenseNo(), np.getContactNumber(), true,
 				user);
 		PetrolPump newy = petrolPumpRepo.save(pump);
-		PetrolPumpResponse response = new PetrolPumpResponse(newy.getPumpName(), newy.getAddress(), newy.getCity(),
+		PetrolPumpResponse response = new PetrolPumpResponse(newy.getId() ,newy.getPumpName(), newy.getAddress(), newy.getCity(),
 				newy.getState(), newy.getPincode(), newy.getContactNumber());
 		return response;
 	}
@@ -64,5 +65,11 @@ public class PetrolPumpServiceImpl implements PetrolPumpService {
 		PetrolPumpResponse response = new PetrolPumpResponse(pump.getPumpName(), pump.getAddress(), pump.getCity(),
 				pump.getState(), pump.getPincode(), pump.getContactNumber());
 		return response;
+	}
+
+	@Override
+	public UpdatePetrolPump updateById(UpdatePetrolPump updatedPump, Long id) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 }
