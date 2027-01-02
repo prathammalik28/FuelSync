@@ -10,6 +10,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PetrolPumpResponse {
+	private Long id;
 	private String pumpName;
 	private String address;
 	private String City;

@@ -22,5 +22,6 @@ public interface UserRepo extends JpaRepository<User, Long> {
 			""")
 	List<ProfileResponse> findAllUsers();
 
+	User findByEmail(String email);
 
 }

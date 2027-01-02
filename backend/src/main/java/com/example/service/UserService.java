@@ -12,7 +12,4 @@ public interface UserService {
 	void insertNewUser(ProfileRequest profileRequest);
 
 	List<ProfileResponse> getAllUsers();
-	
-	
-	
 }
