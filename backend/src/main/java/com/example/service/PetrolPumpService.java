@@ -2,7 +2,6 @@ package com.example.service;
 
 import java.util.List;
 
-
 import com.example.dto.petrolPump.NewPetrolPump;
 import com.example.dto.petrolPump.PetrolPumpResponse;
 import com.example.dto.petrolPump.UpdatePetrolPump;
@@ -17,6 +16,6 @@ public interface PetrolPumpService {
 
 	PetrolPumpResponse getPumpBy(Long id);
 
-	UpdatePetrolPump updateById(UpdatePetrolPump updatedPump, Long id);
+	PetrolPumpResponse updateById(UpdatePetrolPump updatedPump, Long id);
 
 }

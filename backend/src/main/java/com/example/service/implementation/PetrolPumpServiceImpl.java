@@ -53,8 +53,8 @@ public class PetrolPumpServiceImpl implements PetrolPumpService {
 				np.getPincode(), np.getLongitude(), np.getLatitude(), np.getLicenseNo(), np.getContactNumber(), true,
 				user);
 		PetrolPump newy = petrolPumpRepo.save(pump);
-		PetrolPumpResponse response = new PetrolPumpResponse(newy.getId() ,newy.getPumpName(), newy.getAddress(), newy.getCity(),
-				newy.getState(), newy.getPincode(), newy.getContactNumber());
+		PetrolPumpResponse response = new PetrolPumpResponse(newy.getId(), newy.getPumpName(), newy.getAddress(),
+				newy.getCity(), newy.getState(), newy.getPincode(), newy.getContactNumber());
 		return response;
 	}
 
@@ -62,14 +62,26 @@ public class PetrolPumpServiceImpl implements PetrolPumpService {
 	public PetrolPumpResponse getPumpBy(Long id) {
 		PetrolPump pump = petrolPumpRepo.findById(id)
 				.orElseThrow(() -> new PetrolPumpExists("Petrol Pump Does't exists"));
-		PetrolPumpResponse response = new PetrolPumpResponse(pump.getPumpName(), pump.getAddress(), pump.getCity(),
-				pump.getState(), pump.getPincode(), pump.getContactNumber());
+		PetrolPumpResponse response = new PetrolPumpResponse(pump.getId(), pump.getPumpName(), pump.getAddress(),
+				pump.getCity(), pump.getState(), pump.getPincode(), pump.getContactNumber());
 		return response;
 	}
 
 	@Override
-	public UpdatePetrolPump updateById(UpdatePetrolPump updatedPump, Long id) {
-		// TODO Auto-generated method stub
-		return null;
+	@Transactional
+	public PetrolPumpResponse updateById(UpdatePetrolPump updatedPump, Long id) {
+		PetrolPump pump = petrolPumpRepo.findById(id).orElseThrow(() -> new PetrolPumpExists("Invalid Id"));
+		pump.setPumpName(updatedPump.getPumpName());
+		pump.setAddress(updatedPump.getAddress());
+		pump.setCity(updatedPump.getCity());
+		pump.setState(updatedPump.getState());
+		pump.setPincode(updatedPump.getPincode());
+		pump.setLongitude(updatedPump.getLongitude());
+		pump.setLatitude(updatedPump.getLatitude());
+		pump.setContactNumber(updatedPump.getContactNumber());
+		PetrolPump newy = petrolPumpRepo.save(pump);
+		PetrolPumpResponse response = new PetrolPumpResponse(newy.getId(), newy.getPumpName(), newy.getAddress(),
+				newy.getCity(), newy.getState(), newy.getPincode(), newy.getContactNumber());
+		return response;
 	}
 }

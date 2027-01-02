@@ -2,6 +2,8 @@ package com.example.dto.petrolPump;
 
 import jakarta.persistence.Column;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
@@ -14,6 +16,8 @@ import lombok.Setter;
 @Getter
 @Setter
 public class NewPetrolPump {
+	@NotBlank
+	@NotEmpty
 	@NotNull
 	private String pumpName;
 	@NotNull

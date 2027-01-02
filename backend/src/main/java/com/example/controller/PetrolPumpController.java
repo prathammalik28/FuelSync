@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.customException.DeletionException;
@@ -71,8 +70,8 @@ public class PetrolPumpController {
 		}
 	}
 	
-	@PutMapping("/{update}/{id}")
-	ResponseEntity<?> updateById(@RequestBody UpdatePetrolPump updatedPump , @PathVariable Long id) {
+	@PutMapping("/update/{id}")
+	ResponseEntity<?> updateById(@Valid @RequestBody UpdatePetrolPump updatedPump, @PathVariable Long id) {
 		try {
 			return ResponseEntity.ok(petrolPumpService.updateById(updatedPump , id));
 		} catch (DeletionException ex) {
